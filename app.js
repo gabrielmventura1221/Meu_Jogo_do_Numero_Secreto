@@ -1,23 +1,27 @@
 let NumeroLimitedeNumeros = 10;
 let NumeroSecreto = parseInt(Math.random() * NumeroLimitedeNumeros) + 1;
-
+let tentativas = 1;
 console.log("Número secreto:", NumeroSecreto);
 
 function verificarChute(){
     let chute = parseInt(document.getElementById ('chute').value)
     console.log("chute: ", chute);
+    let palavraTentativa = tentativas > 1 ? "tentativas" : "tentativa"; 
+    let palavraForam = tentativas > 1 ? "foram" : "foi";
 
     if (chute == NumeroSecreto) {
-        exibirMensagem('Parabéns você descobriu o número secreto!');
+        exibirMensagem(`Parabéns você acertou com ${tentativas} ${palavraTentativa}, o número secreto é ${NumeroSecreto}`);
     }
     else if (chute > NumeroSecreto) {
-         exibirMensagem("O número secreto é menor");
-
+         exibirMensagem(`Você errou! O número secreto é menor! Já ${palavraForam} ${tentativas} ${palavraTentativa} !`);
         }
     else {
-
-        exibirMensagem("O número secreto é maior");
+        exibirMensagem(`Você errou! O número secreto é maior! Já ${palavraForam} ${tentativas} ${palavraTentativa} !`);
         }
+        
+    tentativas = tentativas +1;
+    console.log("Número de tentativas:", tentativas);
+
     }
 
 function exibirMensagem(texto){
