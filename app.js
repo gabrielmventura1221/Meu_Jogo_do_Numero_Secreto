@@ -8,10 +8,24 @@ function gerarNumeroSecreto (){
     
 }
 
+function validacaoChute(chute) {
+
+    if (Number.isNaN(chute)){
+        return alert('Apenas números são tentativas válidas!');
+    }
+
+    else if (chute < 1 || chute > 10){
+        return alert('apenas chutes entre 1 e 10 são tentativas validas!'); 
+}
+}
+
 
 function verificarChute(){
     let chute = parseInt(document.getElementById ('chute').value)
     console.log("chute: ", chute);
+    
+    validacaoChute(chute);
+
     let palavraTentativa = tentativas > 1 ? "tentativas" : "tentativa"; 
     let palavraForam = tentativas > 1 ? "foram" : "foi";
 
@@ -29,6 +43,8 @@ function verificarChute(){
     console.log("Número de tentativas:", tentativas);
     limparCampo();
     }
+    
+
 
 function limparCampo () {
     let chute = document.querySelector('#chute');
