@@ -1,7 +1,13 @@
 let NumeroLimitedeNumeros = 10;
-let NumeroSecreto = parseInt(Math.random() * NumeroLimitedeNumeros) + 1;
+let NumeroSecreto = gerarNumeroSecreto();
 let tentativas = 1;
 console.log("Número secreto:", NumeroSecreto);
+
+function gerarNumeroSecreto (){
+    return parseInt(Math.random() * NumeroLimitedeNumeros) + 1;
+    
+}
+
 
 function verificarChute(){
     let chute = parseInt(document.getElementById ('chute').value)
@@ -18,14 +24,29 @@ function verificarChute(){
     else {
         exibirMensagem(`Você errou! O número secreto é maior! Já ${palavraForam} ${tentativas} ${palavraTentativa} !`);
         }
-        
+    
     tentativas = tentativas +1;
     console.log("Número de tentativas:", tentativas);
-
+    limparCampo();
     }
+
+function limparCampo () {
+    let chute = document.querySelector('#chute');
+    chute.value = '';
+
+}
+
 
 function exibirMensagem(texto){
     let campo = document.querySelector('#mensagem');
     campo.innerHTML = texto;
+}
+
+function reiniciarJogo() {
+limparCampo();
+tentativas = 1;
+exibirMensagem(' ');
+NumeroSecreto = gerarNumeroSecreto();
+console.log("Número secreto:", NumeroSecreto);
 }
 
