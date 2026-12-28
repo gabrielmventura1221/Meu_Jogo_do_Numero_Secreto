@@ -1,6 +1,10 @@
 let NumeroLimitedeNumeros = 10;
 let NumeroSecreto = gerarNumeroSecreto();
 let tentativas = 1;
+
+const ReiniciarJogo = document.querySelector('#reiniciar');
+ReiniciarJogo.disabled = true;
+
 console.log("Número secreto:", NumeroSecreto);
 
 function gerarNumeroSecreto (){
@@ -37,17 +41,21 @@ function verificarChute(){
 
     if (chute == NumeroSecreto) {
         exibirMensagem(`Parabéns você acertou com ${tentativas} ${palavraTentativa}, o número secreto é ${NumeroSecreto}`);
+        document.getElementById ("reiniciar") .classList.replace("btn-secondary","btn-primary");
+        ReiniciarJogo.disabled = false;
+    
     }
     else if (chute > NumeroSecreto) {
          exibirMensagem(`Você errou! O número secreto é menor! Já ${palavraForam} ${tentativas} ${palavraTentativa} !`);
+         limparCampo();
         }
     else {
         exibirMensagem(`Você errou! O número secreto é maior! Já ${palavraForam} ${tentativas} ${palavraTentativa} !`);
+        limparCampo();
         }
     
     console.log("Número de tentativas:", tentativas);
     tentativas ++;
-    limparCampo();
     }
     
 
@@ -70,5 +78,7 @@ tentativas = 1;
 exibirMensagem(' ');
 NumeroSecreto = gerarNumeroSecreto();
 console.log("Número secreto:", NumeroSecreto);
+document.getElementById ("reiniciar") .classList.replace("btn-primary","btn-secondary");
+ReiniciarJogo.disabled = true;
 }
 
