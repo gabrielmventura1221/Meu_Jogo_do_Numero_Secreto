@@ -1,0 +1,29 @@
+
+ @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+
+body{
+    background-image: url(assets/fundo_numerico.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+
+}
+
+
+
+
+.h1{
+    color: rgb(0, 255, 0);
+    font-family: orbitron, sans-serif;
+}
+
+.h2{
+    color: rgb(0, 255, 0);
+    font-family: orbitron, sans-serif;
+}
+
+#mensagem{
+    color:rgb(0, 255, 0);
+    font-family: orbitron, sans-serif;
+}
